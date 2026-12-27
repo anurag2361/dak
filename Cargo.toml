@@ -1,0 +1,36 @@
+[package]
+name = "dak"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+
+[dependencies]
+base64 = "0.22"
+fastrand = "2"
+iced = { version = "0.14", default-features = false, features = ["advanced", "crisp", "linux-theme-detection", "thread-pool", "tiny-skia", "wayland", "web-colors", "x11"] }
+memchr = "2"
+rfd = "0.17"
+rquickjs = "0.15"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+snap = "1"
+ureq = { version = "3.6", default-features = false, features = ["brotli", "cookies", "gzip", "platform-verifier", "rustls-no-provider"] }
+url = "2"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# The interface is drawn by the CPU, so these are built for speed instead of size.
+[profile.release.package]
+cosmic-text = { opt-level = 3 }
+iced_graphics = { opt-level = 3 }
+iced_tiny_skia = { opt-level = 3 }
+softbuffer = { opt-level = 3 }
+swash = { opt-level = 3 }
+tiny-skia = { opt-level = 3 }
+tiny-skia-path = { opt-level = 3 }
