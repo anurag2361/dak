@@ -6,7 +6,7 @@
 
 **Tiny. Fast. Delivered.**
 
-A native API client in Rust that speaks Postman, without the weight.
+A native API client in Rust that opens your Postman collections, without the weight.
 
 ![Rust 1.95+](https://img.shields.io/badge/Rust-1.95%2B-2A53D8)
 ![macOS, Windows, Linux](https://img.shields.io/badge/macOS_·_Windows_·_Linux-5B8CFF)
