@@ -27,7 +27,7 @@ A native API client in Rust that opens your Postman collections, without the wei
 - 📬 **Your Postman data, moved in for you.** Dak finds an installed Postman and offers to import your collections and environments.
 - 🧪 **Your tests still run.** `pm.test`, `pm.expect`, `pm.sendRequest`, variables in every scope.
 - 🎨 **Variables you can see.** `{{orange}}` has a value, red does not. Hover over one in the URL to peek at it.
-- 📋 **cURL in, cURL out.** Paste a command straight into the URL field.
+- 📋 **cURL in, cURL out.** Paste a command straight into the URL field, or press **Copy cURL** to share a request. The command contains the real values of your variables and tokens.
 - 🚪 **No lock-in.** Everything is stored as plain Postman JSON, and **Export everything** takes it all with you.
 - 🌗 **Light and dark**, following your system.
 

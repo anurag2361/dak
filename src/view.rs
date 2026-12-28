@@ -424,9 +424,15 @@ fn request_bar<'a>(app: &'a App, tab: &'a Tab) -> View<'a> {
         main_button("Send", Tone::Accent, Some(Message::Send))
     };
     let save = soft_button("Save", Some(Message::Save));
-    row![container(bar).height(Shrink).style(style::field_box), send.height(36).padding([9, 20]), save.height(36).padding([9, 14])]
-        .spacing(8)
-        .into()
+    let curl = soft_button("Copy cURL", Some(Message::CopyCurl(tab.item.id)));
+    row![
+        container(bar).height(Shrink).style(style::field_box),
+        send.height(36).padding([9, 20]),
+        save.height(36).padding([9, 14]),
+        curl.height(36).padding([9, 14]),
+    ]
+    .spacing(8)
+    .into()
 }
 
 /// One line that wraps, so a long URL can be seen whole.
@@ -747,6 +753,8 @@ fn editor_box<'a>(
     editor: text_editor::TextEditor<'a, iced::advanced::text::highlighter::PlainText, Message>,
     paint: Paint,
 ) -> View<'a> {
+    // Nothing scrolls sideways, so words longer than a line, like tokens, must break too.
+    let editor = editor.wrapping(text::Wrapping::WordOrGlyph);
     let editor = editor.font(MONO).size(12.5).padding(0).height(Fill).style(style::editor);
     // The editor also draws lines that only half fit, but never clears what is outside its own area.
     // Only the upper layers of a stack are really clipped, and only when they are larger than it.
